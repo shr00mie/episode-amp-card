@@ -2,7 +2,7 @@
 
 Lovelace custom card for **Episode Response (EA-RSP)** multi-zone DSP amplifiers. Companion to the [`episode_rsp`](https://github.com/shr00mie/episode_rsp) Home Assistant integration.
 
-<img src="README-assets/preview.png" alt="Episode Amp Card preview" width="360" />
+<img src="README-assets/preview.png" alt="Episode Amp Card preview" width="521" height="547" />
 
 Lovelace type: `custom:episode-amp-card`
 
