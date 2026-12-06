@@ -47,6 +47,7 @@ entities:
 - Zone count, volume, sources, and output groups come from Home Assistant entity state.
 - The power button is cosmetic: it mutes/unmutes the zone (`media_player.volume_mute`).
 - Power and volume controls fire Home Assistant Companion haptics.
+- Commanded volume/power/source/group stay on the strip until Home Assistant catches up.
 - Zone labels use the amp zone name (not the device/model-prefixed friendly name).
 - Group letters are limited to the amp’s zone count (capped at A–F).
 - Volume faders sync across zones that share an amp output group.
