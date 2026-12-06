@@ -44,7 +44,8 @@ entities:
 
 ## Behavior
 
-- Zone count, power, volume, sources, and output groups (A–F) come from Home Assistant entity state.
+- Zone count, power, volume, sources, and output groups come from Home Assistant entity state.
+- Group letters are limited to the amp’s zone count (capped at A–F).
 - Volume faders sync across zones that share an amp output group.
 - Joining an occupied group adopts that group’s source (`episode_rsp.set_output_group` / join).
 
