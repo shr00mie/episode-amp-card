@@ -33,6 +33,8 @@ type: custom:episode-amp-card
 entity: media_player.your_zone
 ```
 
+Visual editor supports title, a discovery entity, and an optional explicit entities list. YAML remains available for advanced edits.
+
 Use any zone `media_player` on the amp; sibling zones are discovered by shared device id. Or list entities explicitly:
 
 ```yaml
