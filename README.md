@@ -31,6 +31,9 @@ Or:
 ```yaml
 type: custom:episode-amp-card
 entity: media_player.your_zone
+grid_options:
+  columns: full
+  rows: auto
 ```
 
 Visual editor supports title, a discovery entity, and an optional explicit entities list. YAML remains available for advanced edits.
@@ -42,6 +45,9 @@ type: custom:episode-amp-card
 entities:
   - media_player.zone_1
   - media_player.zone_2
+grid_options:
+  columns: full
+  rows: auto
 ```
 
 ## Behavior
@@ -57,9 +63,17 @@ entities:
 - Volume faders sync across zones that share an amp output group.
 - Joining an occupied group adopts that group’s source (`episode_rsp.set_output_group` / join).
 
-## Sections layout
+## Sections layout (required)
 
-The card requests `columns: full` so wrap tracks the **section** width; the chassis still hugs the mixer. A narrow section stays multi-row — widen the section (column span) for a single 4-zone row.
+**Required** on every card instance:
+
+```yaml
+grid_options:
+  columns: full
+  rows: auto
+```
+
+Without `columns: full`, the card often only spans half the section and stays wrapped. New cards get this from defaults; older cards may need Layout → **full**. The chassis still hugs the mixer; widen the section (column span) if you need a single 4-zone row.
 
 ## Issues
 
