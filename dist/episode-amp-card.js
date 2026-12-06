@@ -1,23 +1,23 @@
 var Le = (t) => {
   throw TypeError(t);
 };
-var be = (t, e, i) => e.has(t) || Le("Cannot " + i);
-var T = (t, e, i) => (be(t, e, "read from private field"), i ? i.call(t) : e.get(t)), we = (t, e, i) => e.has(t) ? Le("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), We = (t, e, i, r) => (be(t, e, "write to private field"), r ? r.call(t, i) : e.set(t, i), i), xe = (t, e, i) => (be(t, e, "access private method"), i);
+var we = (t, e, i) => e.has(t) || Le("Cannot " + i);
+var T = (t, e, i) => (we(t, e, "read from private field"), i ? i.call(t) : e.get(t)), xe = (t, e, i) => e.has(t) ? Le("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), We = (t, e, i, r) => (we(t, e, "write to private field"), r ? r.call(t, i) : e.set(t, i), i), ye = (t, e, i) => (we(t, e, "access private method"), i);
 /**
  * @license
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ae = globalThis, ze = ae.ShadowRoot && (ae.ShadyCSS === void 0 || ae.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Te = Symbol(), Ve = /* @__PURE__ */ new WeakMap();
+const ae = globalThis, Te = ae.ShadowRoot && (ae.ShadyCSS === void 0 || ae.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ke = Symbol(), Ve = /* @__PURE__ */ new WeakMap();
 let at = class {
   constructor(e, i, r) {
-    if (this._$cssResult$ = !0, r !== Te) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, r !== ke) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = i;
   }
   get styleSheet() {
     let e = this.o;
     const i = this.t;
-    if (ze && e === void 0) {
+    if (Te && e === void 0) {
       const r = i !== void 0 && i.length === 1;
       r && (e = Ve.get(i)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), r && Ve.set(i, e));
     }
@@ -27,20 +27,20 @@ let at = class {
     return this.cssText;
   }
 };
-const Dt = (t) => new at(typeof t == "string" ? t : t + "", void 0, Te), ke = (t, ...e) => {
+const Dt = (t) => new at(typeof t == "string" ? t : t + "", void 0, ke), fe = (t, ...e) => {
   const i = t.length === 1 ? t[0] : e.reduce((r, s, o) => r + ((n) => {
     if (n._$cssResult$ === !0) return n.cssText;
     if (typeof n == "number") return n;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(s) + t[o + 1], t[0]);
-  return new at(i, t, Te);
+  return new at(i, t, ke);
 }, Ht = (t, e) => {
-  if (ze) t.adoptedStyleSheets = e.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
+  if (Te) t.adoptedStyleSheets = e.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
   else for (const i of e) {
     const r = document.createElement("style"), s = ae.litNonce;
     s !== void 0 && r.setAttribute("nonce", s), r.textContent = i.cssText, t.appendChild(r);
   }
-}, Ye = ze ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((e) => {
+}, Ye = Te ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((e) => {
   let i = "";
   for (const r of e.cssRules) i += r.cssText;
   return Dt(i);
@@ -50,7 +50,7 @@ const Dt = (t) => new at(typeof t == "string" ? t : t + "", void 0, Te), ke = (t
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Pt, defineProperty: zt, getOwnPropertyDescriptor: Tt, getOwnPropertyNames: kt, getOwnPropertySymbols: Bt, getPrototypeOf: Rt } = Object, E = globalThis, Fe = E.trustedTypes, Ot = Fe ? Fe.emptyScript : "", ye = E.reactiveElementPolyfillSupport, Y = (t, e) => t, he = { toAttribute(t, e) {
+const { is: Pt, defineProperty: zt, getOwnPropertyDescriptor: Tt, getOwnPropertyNames: kt, getOwnPropertySymbols: Bt, getPrototypeOf: Rt } = Object, E = globalThis, Fe = E.trustedTypes, Ot = Fe ? Fe.emptyScript : "", _e = E.reactiveElementPolyfillSupport, Y = (t, e) => t, he = { toAttribute(t, e) {
   switch (e) {
     case Boolean:
       t = t ? Ot : null;
@@ -283,14 +283,14 @@ let R = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[Y("elementProperties")] = /* @__PURE__ */ new Map(), R[Y("finalized")] = /* @__PURE__ */ new Map(), ye == null || ye({ ReactiveElement: R }), (E.reactiveElementVersions ?? (E.reactiveElementVersions = [])).push("2.1.2");
+R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[Y("elementProperties")] = /* @__PURE__ */ new Map(), R[Y("finalized")] = /* @__PURE__ */ new Map(), _e == null || _e({ ReactiveElement: R }), (E.reactiveElementVersions ?? (E.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const F = globalThis, qe = (t) => t, ue = F.trustedTypes, Qe = ue ? ue.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, lt = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, ct = "?" + _, It = `<${ct}>`, H = document, Q = () => H.createComment(""), K = (t) => t === null || typeof t != "object" && typeof t != "function", Re = Array.isArray, Ut = (t) => Re(t) || typeof (t == null ? void 0 : t[Symbol.iterator]) == "function", _e = `[ 	
-\f\r]`, V = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ke = /-->/g, Xe = />/g, C = RegExp(`>|${_e}(?:([^\\s"'>=/]+)(${_e}*=${_e}*(?:[^ 	
+const F = globalThis, qe = (t) => t, ue = F.trustedTypes, Qe = ue ? ue.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, lt = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, ct = "?" + _, It = `<${ct}>`, H = document, Q = () => H.createComment(""), K = (t) => t === null || typeof t != "object" && typeof t != "function", Re = Array.isArray, Ut = (t) => Re(t) || typeof (t == null ? void 0 : t[Symbol.iterator]) == "function", Ee = `[ 	
+\f\r]`, V = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ke = /-->/g, Xe = />/g, C = RegExp(`>|${Ee}(?:([^\\s"'>=/]+)(${Ee}*=${Ee}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), Je = /'/g, et = /"/g, dt = /^(?:script|style|textarea|title)$/i, Nt = (t) => (e, ...i) => ({ _$litType$: t, strings: e, values: i }), M = Nt(1), U = Symbol.for("lit-noChange"), u = Symbol.for("lit-nothing"), tt = /* @__PURE__ */ new WeakMap(), S = H.createTreeWalker(H, 129);
 function ht(t, e) {
   if (!Re(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
@@ -322,7 +322,7 @@ class X {
       if (s.nodeType === 1) {
         if (s.hasAttributes()) for (const c of s.getAttributeNames()) if (c.endsWith(lt)) {
           const w = h[n++], y = s.getAttribute(c).split(_), oe = /([.?@])?(.*)/.exec(w);
-          a.push({ type: 1, index: o, name: oe[2], strings: y, ctor: oe[1] === "." ? Lt : oe[1] === "?" ? Wt : oe[1] === "@" ? Vt : fe }), s.removeAttribute(c);
+          a.push({ type: 1, index: o, name: oe[2], strings: y, ctor: oe[1] === "." ? Lt : oe[1] === "?" ? Wt : oe[1] === "@" ? Vt : me }), s.removeAttribute(c);
         } else c.startsWith(_) && (a.push({ type: 6, index: o }), s.removeAttribute(c));
         if (dt.test(s.tagName)) {
           const c = s.textContent.split(_), w = c.length - 1;
@@ -443,7 +443,7 @@ class te {
     this._$AM === void 0 && (this._$Cv = e, (i = this._$AP) == null || i.call(this, e));
   }
 }
-class fe {
+class me {
   get tagName() {
     return this.element.tagName;
   }
@@ -468,7 +468,7 @@ class fe {
     e === u ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class Lt extends fe {
+class Lt extends me {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -476,7 +476,7 @@ class Lt extends fe {
     this.element[this.name] = e === u ? void 0 : e;
   }
 }
-class Wt extends fe {
+class Wt extends me {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -484,7 +484,7 @@ class Wt extends fe {
     this.element.toggleAttribute(this.name, !!e && e !== u);
   }
 }
-class Vt extends fe {
+class Vt extends me {
   constructor(e, i, r, s, o) {
     super(e, i, r, s, o), this.type = 5;
   }
@@ -509,8 +509,8 @@ class Yt {
     N(this, e);
   }
 }
-const Ee = F.litHtmlPolyfillSupport;
-Ee == null || Ee(X, te), (F.litHtmlVersions ?? (F.litHtmlVersions = [])).push("3.3.3");
+const Me = F.litHtmlPolyfillSupport;
+Me == null || Me(X, te), (F.litHtmlVersions ?? (F.litHtmlVersions = [])).push("3.3.3");
 const Ft = (t, e, i) => {
   const r = (i == null ? void 0 : i.renderBefore) ?? e;
   let s = r._$litPart$;
@@ -553,8 +553,8 @@ class O extends R {
 }
 var nt;
 O._$litElement$ = !0, O.finalized = !0, (nt = D.litElementHydrateSupport) == null || nt.call(D, { LitElement: O });
-const Me = D.litElementPolyfillSupport;
-Me == null || Me({ LitElement: O });
+const Ce = D.litElementPolyfillSupport;
+Ce == null || Ce({ LitElement: O });
 (D.litElementVersions ?? (D.litElementVersions = [])).push("4.2.2");
 /**
  * @license
@@ -637,12 +637,12 @@ function ei(t, e, i) {
     source: (r == null ? void 0 : r.source) ?? s.source
   });
 }
-var x, ee, Ce;
+var x, ee, $e;
 class ti extends HTMLElement {
   constructor() {
     super(...arguments);
-    we(this, ee);
-    we(this, x, null);
+    xe(this, ee);
+    xe(this, x, null);
   }
   static get observedAttributes() {
     return ["header"];
@@ -693,13 +693,13 @@ class ti extends HTMLElement {
       </style>
       <h1 class="header" part="header"></h1>
       <div class="content"><slot></slot></div>
-    `, We(this, x, i.querySelector(".header")), xe(this, ee, Ce).call(this);
+    `, We(this, x, i.querySelector(".header")), ye(this, ee, $e).call(this);
   }
   attributeChangedCallback() {
-    xe(this, ee, Ce).call(this);
+    ye(this, ee, $e).call(this);
   }
 }
-x = new WeakMap(), ee = new WeakSet(), Ce = function() {
+x = new WeakMap(), ee = new WeakSet(), $e = function() {
   if (!T(this, x))
     return;
   const i = this.getAttribute("header");
@@ -768,7 +768,7 @@ function le() {
     }
   ];
 }
-function $e(t) {
+function Se(t) {
   return t.map((e) => ({
     ...e,
     sources: [...e.sources]
@@ -878,7 +878,7 @@ function ce(t) {
   return !!(t != null && t.entity || (e = t == null ? void 0 : t.entities) != null && e.length);
 }
 const pi = 3e3;
-function me(t, e, i, r = Date.now(), s = pi) {
+function ge(t, e, i, r = Date.now(), s = pi) {
   const o = t.get(e);
   t.set(e, {
     ...o,
@@ -901,7 +901,7 @@ function fi(t, e, i = Date.now()) {
     return o.volume !== void 0 && (Math.abs(r.volume - o.volume) <= 1 || (n.volume = o.volume, l = o.volume)), o.power !== void 0 && (r.power === o.power || (n.power = o.power, a = o.power)), o.source !== void 0 && (r.source === o.source || (n.source = o.source, d = o.source)), o.group !== void 0 && (r.group === o.group || (n.group = o.group, h = o.group)), n.volume !== void 0 || n.power !== void 0 || n.source !== void 0 || n.group !== void 0 ? e.set(s, n) : e.delete(s), { ...r, volume: l, power: a, source: d, group: h };
   });
 }
-const st = ke`
+const st = fe`
   .mixer {
     grid-template-columns: repeat(2, max-content);
     min-height: unset;
@@ -927,17 +927,23 @@ const st = ke`
     margin-block-end: 0.35rem;
     padding-block-end: 0.35rem;
   }
-
-  .fader-row {
-    --fader-travel: 12rem;
-    height: var(--fader-travel);
+`, mi = fe`
+  :host {
+    container-type: inline-size;
   }
-`, mt = ke`
+
+  @container (max-width: 540px) {
+    ${st}
+  }
+
+  @media (max-width: 640px) {
+    ${st}
+  }
+`, mt = fe`
   :host {
     display: block;
     width: 100%;
     box-sizing: border-box;
-    container-type: inline-size;
     --ea-chassis: var(--card-background-color, #1a1c1e);
     --ea-chassis-raised: #24272b;
     --ea-chassis-inset: #121416;
@@ -1384,16 +1390,6 @@ const st = ke`
       transition: none;
     }
   }
-
-  /* Card cell narrower than ~4-zone natural width (~521px). */
-  @container (max-width: 540px) {
-    ${st}
-  }
-
-  /* Viewport fallback when container queries are unavailable. */
-  @media (max-width: 640px) {
-    ${st}
-  }
 `;
 function Ue(t, e) {
   const i = new Event("haptic", {
@@ -1403,13 +1399,13 @@ function Ue(t, e) {
   });
   i.detail = e, t.dispatchEvent(i);
 }
-var mi = Object.defineProperty, gi = Object.getOwnPropertyDescriptor, gt = (t) => {
+var gi = Object.defineProperty, Ai = Object.getOwnPropertyDescriptor, gt = (t) => {
   throw TypeError(t);
 }, re = (t, e, i, r) => {
-  for (var s = r > 1 ? void 0 : r ? gi(e, i) : e, o = t.length - 1, n; o >= 0; o--)
+  for (var s = r > 1 ? void 0 : r ? Ai(e, i) : e, o = t.length - 1, n; o >= 0; o--)
     (n = t[o]) && (s = (r ? n(e, i, s) : n(s)) || s);
-  return r && s && mi(e, i, s), s;
-}, Ne = (t, e, i) => e.has(t) || gt("Cannot " + i), f = (t, e, i) => (Ne(t, e, "read from private field"), e.get(t)), k = (t, e, i) => e.has(t) ? gt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), J = (t, e, i, r) => (Ne(t, e, "write to private field"), e.set(t, i), i), m = (t, e, i) => (Ne(t, e, "access private method"), i), v, G, p, Se, At, vt, bt, de, ge, Ge, wt, Ae, j, De, xt, yt;
+  return r && s && gi(e, i, s), s;
+}, Ne = (t, e, i) => e.has(t) || gt("Cannot " + i), f = (t, e, i) => (Ne(t, e, "read from private field"), e.get(t)), k = (t, e, i) => e.has(t) ? gt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), J = (t, e, i, r) => (Ne(t, e, "write to private field"), e.set(t, i), i), m = (t, e, i) => (Ne(t, e, "access private method"), i), v, G, p, De, At, vt, bt, de, Ae, Ge, wt, ve, j, He, xt, yt;
 const ot = 32;
 let P = class extends O {
   constructor() {
@@ -1420,22 +1416,22 @@ let P = class extends O {
       e.includes(this) && e.some(
         (r) => r instanceof HTMLElement && r.classList.contains("menu")
       ) || (this._openMenu = null);
-    }), k(this, Ae, (t) => {
-      f(this, v) && m(this, p, ge).call(this, m(this, p, Ge).call(this, f(this, v), t.clientY), !0);
+    }), k(this, ve, (t) => {
+      f(this, v) && m(this, p, Ae).call(this, m(this, p, Ge).call(this, f(this, v), t.clientY), !0);
     }), k(this, j, (t) => {
       if (f(this, v))
         try {
           f(this, v).releasePointerCapture(t.pointerId);
         } catch {
         }
-      m(this, p, De).call(this);
+      m(this, p, He).call(this);
     });
   }
   connectedCallback() {
     super.connectedCallback(), window.addEventListener("pointerdown", f(this, de), !0);
   }
   disconnectedCallback() {
-    m(this, p, De).call(this), window.removeEventListener("pointerdown", f(this, de), !0), super.disconnectedCallback();
+    m(this, p, He).call(this), window.removeEventListener("pointerdown", f(this, de), !0), super.disconnectedCallback();
   }
   render() {
     const t = this.zone;
@@ -1468,7 +1464,7 @@ let P = class extends O {
 
         <div class="field">
           <span class="field-label" id="source-label-${t.id}">Source</span>
-          ${m(this, p, Se).call(this, {
+          ${m(this, p, De).call(this, {
       kind: "source",
       labelId: `source-label-${t.id}`,
       ariaLabel: `${t.name} source`,
@@ -1522,7 +1518,7 @@ let P = class extends O {
 
         <div class="field">
           <span class="field-label" id="group-label-${t.id}">Group</span>
-          ${m(this, p, Se).call(this, {
+          ${m(this, p, De).call(this, {
       kind: "group",
       labelId: `group-label-${t.id}`,
       ariaLabel: `${t.name} zone group`,
@@ -1541,7 +1537,7 @@ let P = class extends O {
 v = /* @__PURE__ */ new WeakMap();
 G = /* @__PURE__ */ new WeakMap();
 p = /* @__PURE__ */ new WeakSet();
-Se = function(t) {
+De = function(t) {
   const e = this._openMenu === t.kind;
   return M`
       <div class="menu" data-kind=${t.kind}>
@@ -1610,7 +1606,7 @@ bt = function(t, e, i) {
   );
 };
 de = /* @__PURE__ */ new WeakMap();
-ge = function(t, e) {
+Ae = function(t, e) {
   e && t !== f(this, G) && (J(this, G, t), Ue(this, "selection")), this.dispatchEvent(
     new CustomEvent("zone-volume", {
       detail: { index: this.index, volume: t },
@@ -1626,12 +1622,12 @@ Ge = function(t, e) {
 wt = function(t) {
   t.preventDefault(), t.stopPropagation(), this._openMenu = null;
   const e = t.currentTarget;
-  J(this, v, e), J(this, G, null), e.setPointerCapture(t.pointerId), Ue(this, "light"), m(this, p, ge).call(this, m(this, p, Ge).call(this, e, t.clientY), !0), e.addEventListener("pointermove", f(this, Ae)), e.addEventListener("pointerup", f(this, j)), e.addEventListener("pointercancel", f(this, j));
+  J(this, v, e), J(this, G, null), e.setPointerCapture(t.pointerId), Ue(this, "light"), m(this, p, Ae).call(this, m(this, p, Ge).call(this, e, t.clientY), !0), e.addEventListener("pointermove", f(this, ve)), e.addEventListener("pointerup", f(this, j)), e.addEventListener("pointercancel", f(this, j));
 };
-Ae = /* @__PURE__ */ new WeakMap();
+ve = /* @__PURE__ */ new WeakMap();
 j = /* @__PURE__ */ new WeakMap();
-De = function() {
-  f(this, v) && (f(this, v).removeEventListener("pointermove", f(this, Ae)), f(this, v).removeEventListener("pointerup", f(this, j)), f(this, v).removeEventListener("pointercancel", f(this, j)), J(this, v, null), J(this, G, null));
+He = function() {
+  f(this, v) && (f(this, v).removeEventListener("pointermove", f(this, ve)), f(this, v).removeEventListener("pointerup", f(this, j)), f(this, v).removeEventListener("pointercancel", f(this, j)), J(this, v, null), J(this, G, null));
 };
 xt = function(t) {
   const e = t.shiftKey ? 10 : 1;
@@ -1660,7 +1656,7 @@ xt = function(t) {
     default:
       return;
   }
-  t.preventDefault(), t.stopPropagation(), m(this, p, ge).call(this, i, !0);
+  t.preventDefault(), t.stopPropagation(), m(this, p, Ae).call(this, i, !0);
 };
 yt = function(t) {
   t.stopPropagation(), this._openMenu = null, Ue(this, "medium"), this.dispatchEvent(
@@ -1673,12 +1669,30 @@ yt = function(t) {
 };
 P.styles = [
   mt,
-  ke`
+  fe`
       :host {
         display: flex;
         flex-direction: column;
-        width: 100%;
+        /* Content-sized for max-content mixer tracks; avoid 100% +
+           size-containment collapse when the card wraps to 2 columns. */
+        width: max-content;
+        max-width: 100%;
         height: 100%;
+      }
+
+      /* Query the card host container (ancestor); do not set container-type here. */
+      @container (max-width: 540px) {
+        .fader-row {
+          --fader-travel: 12rem;
+          height: var(--fader-travel);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .fader-row {
+          --fader-travel: 12rem;
+          height: var(--fader-travel);
+        }
       }
     `
 ];
@@ -1697,14 +1711,14 @@ re([
 P = re([
   ut("episode-zone-strip")
 ], P);
-var Ai = Object.defineProperty, vi = Object.getOwnPropertyDescriptor, _t = (t) => {
+var vi = Object.defineProperty, bi = Object.getOwnPropertyDescriptor, _t = (t) => {
   throw TypeError(t);
-}, ve = (t, e, i, r) => {
-  for (var s = r > 1 ? void 0 : r ? vi(e, i) : e, o = t.length - 1, n; o >= 0; o--)
+}, be = (t, e, i, r) => {
+  for (var s = r > 1 ? void 0 : r ? bi(e, i) : e, o = t.length - 1, n; o >= 0; o--)
     (n = t[o]) && (s = (r ? n(e, i, s) : n(s)) || s);
-  return r && s && Ai(e, i, s), s;
-}, je = (t, e, i) => e.has(t) || _t("Cannot " + i), b = (t, e, i) => (je(t, e, "read from private field"), e.get(t)), B = (t, e, i) => e.has(t) ? _t("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), $ = (t, e, i, r) => (je(t, e, "write to private field"), e.set(t, i), i), A = (t, e, i) => (je(t, e, "access private method"), i), I, q, pe, L, z, g, He, se, Et, Mt, Pe, Ct, $t;
-const St = "episode-amp-card", bi = "Episode Amplifier", wi = "Multi-zone volume, power, source, and group controls for Episode EA-RSP amplifiers.";
+  return r && s && vi(e, i, s), s;
+}, je = (t, e, i) => e.has(t) || _t("Cannot " + i), b = (t, e, i) => (je(t, e, "read from private field"), e.get(t)), B = (t, e, i) => e.has(t) ? _t("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), $ = (t, e, i, r) => (je(t, e, "write to private field"), e.set(t, i), i), A = (t, e, i) => (je(t, e, "access private method"), i), I, q, pe, L, z, g, Pe, se, Et, Mt, ze, Ct, $t;
+const St = "episode-amp-card", wi = "Episode Amplifier", xi = "Multi-zone volume, power, source, and group controls for Episode EA-RSP amplifiers.";
 let W = class extends O {
   constructor() {
     super(...arguments), B(this, g), this._zones = le(), B(this, I, !1), B(this, q, 0), B(this, pe, 0), B(this, L, null), B(this, z, /* @__PURE__ */ new Map());
@@ -1721,8 +1735,8 @@ let W = class extends O {
     this._config = {
       ...t,
       entities: t.entities ? [...t.entities] : void 0,
-      zones: t.zones ? $e(t.zones) : void 0
-    }, ce(this._config) ? A(this, g, He).call(this) : this._zones = $e(
+      zones: t.zones ? Se(t.zones) : void 0
+    }, ce(this._config) ? A(this, g, Pe).call(this) : this._zones = Se(
       (e = this._config.zones) != null && e.length ? this._config.zones : le()
     );
   }
@@ -1738,7 +1752,7 @@ let W = class extends O {
     };
   }
   willUpdate(t) {
-    t.has("hass") && ce(this._config) && A(this, g, He).call(this);
+    t.has("hass") && ce(this._config) && A(this, g, Pe).call(this);
   }
   firstUpdated() {
     ii(), this._config || this.setConfig({ zones: le() });
@@ -1789,7 +1803,7 @@ pe = /* @__PURE__ */ new WeakMap();
 L = /* @__PURE__ */ new WeakMap();
 z = /* @__PURE__ */ new WeakMap();
 g = /* @__PURE__ */ new WeakSet();
-He = function() {
+Pe = function() {
   var e, i;
   if (b(this, I))
     return;
@@ -1802,7 +1816,7 @@ He = function() {
     this._zones = [];
     return;
   }
-  this._zones = $e(
+  this._zones = Se(
     (i = (e = this._config) == null ? void 0 : e.zones) != null && i.length ? this._config.zones : le()
   );
 };
@@ -1814,26 +1828,26 @@ Et = function(t) {
   const { index: e, power: i } = t.detail, r = this._zones[e];
   r && (this._zones = this._zones.map(
     (s, o) => o === e ? { ...s, power: i } : s
-  ), r.entityId && me(b(this, z), r.entityId, { power: i }), A(this, g, se).call(this, "media_player", "volume_mute", { is_volume_muted: !i }, r.entityId));
+  ), r.entityId && ge(b(this, z), r.entityId, { power: i }), A(this, g, se).call(this, "media_player", "volume_mute", { is_volume_muted: !i }, r.entityId));
 };
 Mt = function(t) {
   const { index: e, source: i } = t.detail, r = this._zones[e];
   r && (this._zones = this._zones.map(
     (s, o) => o === e ? { ...s, source: i } : s
-  ), r.entityId && me(b(this, z), r.entityId, { source: i }), A(this, g, se).call(this, "media_player", "select_source", { source: i }, r.entityId));
+  ), r.entityId && ge(b(this, z), r.entityId, { source: i }), A(this, g, se).call(this, "media_player", "select_source", { source: i }, r.entityId));
 };
-Pe = function() {
+ze = function() {
   const t = b(this, L);
   this._zones.forEach((e, i) => {
-    e.entityId && (t && e.volume === t[i] || (me(b(this, z), e.entityId, { volume: e.volume }), A(this, g, se).call(this, "media_player", "volume_set", { volume_level: e.volume / 100 }, e.entityId)));
+    e.entityId && (t && e.volume === t[i] || (ge(b(this, z), e.entityId, { volume: e.volume }), A(this, g, se).call(this, "media_player", "volume_set", { volume_level: e.volume / 100 }, e.entityId)));
   }), $(this, L, this._zones.map((e) => e.volume));
 };
 Ct = function(t) {
   const { index: e, volume: i } = t.detail;
   b(this, I) || $(this, L, this._zones.map((r) => r.volume)), $(this, I, !0), this._zones = Jt(this._zones, e, i), window.clearTimeout(b(this, q)), $(this, q, window.setTimeout(() => {
-    A(this, g, Pe).call(this);
+    A(this, g, ze).call(this);
   }, 120)), window.clearTimeout(b(this, pe)), $(this, pe, window.setTimeout(() => {
-    window.clearTimeout(b(this, q)), A(this, g, Pe).call(this), $(this, I, !1), $(this, L, null);
+    window.clearTimeout(b(this, q)), A(this, g, ze).call(this), $(this, I, !1), $(this, L, null);
   }, 400));
 };
 $t = function(t) {
@@ -1841,36 +1855,36 @@ $t = function(t) {
   if (r) {
     this._zones = ei(this._zones, e, i);
     for (const s of this._zones)
-      s.entityId && me(b(this, z), s.entityId, {
+      s.entityId && ge(b(this, z), s.entityId, {
         group: s.group,
         source: s.source
       });
     A(this, g, se).call(this, ft, "set_output_group", { group: oi(i) }, r.entityId);
   }
 };
-W.styles = mt;
-ve([
+W.styles = [mt, mi];
+be([
   ie({ attribute: !1 })
 ], W.prototype, "hass", 2);
-ve([
+be([
   Oe()
 ], W.prototype, "_config", 2);
-ve([
+be([
   Oe()
 ], W.prototype, "_zones", 2);
-W = ve([
+W = be([
   ut(St)
 ], W);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: St,
-  name: bi,
-  description: wi,
+  name: wi,
+  description: xi,
   preview: !0
 });
 export {
-  wi as CARD_DESCRIPTION,
-  bi as CARD_NAME,
+  xi as CARD_DESCRIPTION,
+  wi as CARD_NAME,
   St as CARD_TYPE,
   W as EpisodeAmpCard,
   le as createDraftZones
