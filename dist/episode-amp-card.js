@@ -845,12 +845,12 @@ function ni(t, e) {
   return l = l.replace(si, "").trim(), l || s;
 }
 function oi(t, e) {
-  const i = t.attributes.episode_output_group_label ?? t.attributes.episode_output_group, r = t.attributes.source, s = ri(t);
+  const i = t.attributes.episode_output_group_label ?? t.attributes.episode_output_group, r = t.attributes.source, s = ri(t), n = !!t.attributes.is_volume_muted, o = t.state === "unavailable";
   return {
     id: t.entity_id,
     entityId: t.entity_id,
     name: ni(t, e),
-    power: t.state !== "off" && t.state !== "unavailable",
+    power: !o && !n,
     source: r ? String(r) : "None",
     volume: ii(t),
     group: Jt(i),
@@ -1760,7 +1760,7 @@ bt = function(t) {
   const { index: e, power: i } = t.detail, r = this._zones[e];
   r && (this._zones = this._zones.map(
     (s, n) => n === e ? { ...s, power: i } : s
-  ), A(this, g, ie).call(this, "media_player", i ? "turn_on" : "turn_off", void 0, r.entityId));
+  ), A(this, g, ie).call(this, "media_player", "volume_mute", { is_volume_mute: !i }, r.entityId));
 };
 wt = function(t) {
   const { index: e, source: i } = t.detail, r = this._zones[e];
