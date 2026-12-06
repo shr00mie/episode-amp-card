@@ -48,7 +48,8 @@ entities:
 - The power button is cosmetic: it mutes/unmutes the zone (`media_player.volume_mute`).
 - Power and volume controls fire Home Assistant Companion haptics.
 - Commanded volume/power/source/group stay on the strip until Home Assistant catches up.
-- Narrow card containers wrap zones to two columns (below ~540px) without collapsing strip width.
+- Card chrome hugs the zones (does not stretch empty width to the section).
+- Preferred layout caps at 4 zones per row (8→2×4, 6→2×3); narrower section cells collapse by half (8→4×2, 4→2×2).
 - Zone labels use the amp zone name (not the device/model-prefixed friendly name).
 - Group letters are limited to the amp’s zone count (capped at A–F).
 - Volume faders sync across zones that share an amp output group.
@@ -56,13 +57,7 @@ entities:
 
 ## Sections layout
 
-A full-width section still uses many card tracks (12 per view-column). This card requests `columns: full`. If it stays half-width, set card Layout → **full** or:
-
-```yaml
-grid_options:
-  columns: full
-  rows: auto
-```
+The card requests about **12** section tracks by default and sizes the chassis to the mixer. Wrap follows the **section cell** width, not the viewport.
 
 ## Issues
 
