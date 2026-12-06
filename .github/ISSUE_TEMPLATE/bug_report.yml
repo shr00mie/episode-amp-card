@@ -1,0 +1,92 @@
+name: Bug report
+description: Report a problem with the Episode Amp Card
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/shr00mie/episode-amp-card/issues) first.
+        Confirm the [episode_rsp](https://github.com/shr00mie/episode_rsp) integration works before filing a card-only bug.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant versions
+      description: Settings → About (Core and Frontend)
+      placeholder: |
+        Core: 2026.11.0
+        Frontend: 20261101.0
+    validations:
+      required: true
+  - type: input
+    id: card_version
+    attributes:
+      label: Episode Amp Card version
+      placeholder: 0.1.13
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Install method
+      options:
+        - Home Assistant Marketplace
+        - Manual dashboard resource
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Card YAML
+      description: Minimal configuration that reproduces the issue
+      render: yaml
+      value: |
+        type: custom:episode-amp-card
+        entity: media_player.your_zone
+        grid_options:
+          columns: full
+          rows: auto
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors
+      description: Copy relevant errors from the browser developer console
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: The episode_rsp integration is installed and the zone media_player entities work without this card.
+          required: true
+        - label: I understand this channel is for bugs, not general support (use the Home Assistant Community for how-to questions).
+          required: true

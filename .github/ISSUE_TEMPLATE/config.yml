@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Home Assistant Community
+    url: https://community.home-assistant.io/
+    about: Ask “how do I…?” dashboard and Lovelace questions here.
+  - name: Episode Amplifier integration
+    url: https://github.com/shr00mie/episode_rsp/issues
+    about: Amp connectivity, entities, and services belong in episode_rsp.

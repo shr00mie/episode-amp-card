@@ -75,6 +75,14 @@ grid_options:
 
 Without `columns: full`, the card often only spans half the section and stays wrapped. New cards get this from defaults; older cards may need Layout → **full**. The chassis still hugs the mixer; widen the section (column span) if you need a single 4-zone row.
 
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md). Open a templated issue before non-trivial pull requests.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
 ## Issues
 
 Report bugs at https://github.com/shr00mie/episode-amp-card/issues.

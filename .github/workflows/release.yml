@@ -12,6 +12,8 @@ on:
         description: "Existing tag to attach the built JS to (e.g. v0.1.0)"
         required: true
 
+permissions: {}
+
 jobs:
   build-and-upload:
     runs-on: ubuntu-latest
