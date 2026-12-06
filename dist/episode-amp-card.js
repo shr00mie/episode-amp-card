@@ -8,10 +8,10 @@ var H = (t, e, i) => (ge(t, e, "read from private field"), i ? i.call(t) : e.get
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ne = globalThis, Se = ne.ShadowRoot && (ne.ShadyCSS === void 0 || ne.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, De = Symbol(), Ie = /* @__PURE__ */ new WeakMap();
+const ne = globalThis, Se = ne.ShadowRoot && (ne.ShadyCSS === void 0 || ne.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ze = Symbol(), Ie = /* @__PURE__ */ new WeakMap();
 let et = class {
   constructor(e, i, r) {
-    if (this._$cssResult$ = !0, r !== De) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, r !== ze) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = i;
   }
   get styleSheet() {
@@ -27,13 +27,13 @@ let et = class {
     return this.cssText;
   }
 };
-const Et = (t) => new et(typeof t == "string" ? t : t + "", void 0, De), tt = (t, ...e) => {
+const Et = (t) => new et(typeof t == "string" ? t : t + "", void 0, ze), tt = (t, ...e) => {
   const i = t.length === 1 ? t[0] : e.reduce((r, s, n) => r + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(s) + t[n + 1], t[0]);
-  return new et(i, t, De);
+  return new et(i, t, ze);
 }, Mt = (t, e) => {
   if (Se) t.adoptedStyleSheets = e.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
   else for (const i of e) {
@@ -50,7 +50,7 @@ const Et = (t) => new et(typeof t == "string" ? t : t + "", void 0, De), tt = (t
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Ct, defineProperty: $t, getOwnPropertyDescriptor: St, getOwnPropertyNames: Dt, getOwnPropertySymbols: zt, getPrototypeOf: Ht } = Object, _ = globalThis, Ge = _.trustedTypes, Pt = Ge ? Ge.emptyScript : "", be = _.reactiveElementPolyfillSupport, W = (t, e) => t, le = { toAttribute(t, e) {
+const { is: Ct, defineProperty: $t, getOwnPropertyDescriptor: St, getOwnPropertyNames: zt, getOwnPropertySymbols: Dt, getPrototypeOf: Ht } = Object, _ = globalThis, Ge = _.trustedTypes, Pt = Ge ? Ge.emptyScript : "", be = _.reactiveElementPolyfillSupport, W = (t, e) => t, le = { toAttribute(t, e) {
   switch (e) {
     case Boolean:
       t = t ? Pt : null;
@@ -78,7 +78,7 @@ const { is: Ct, defineProperty: $t, getOwnPropertyDescriptor: St, getOwnProperty
       }
   }
   return i;
-} }, ze = (t, e) => !Ct(t, e), je = { attribute: !0, type: String, converter: le, reflect: !1, useDefault: !1, hasChanged: ze };
+} }, De = (t, e) => !Ct(t, e), je = { attribute: !0, type: String, converter: le, reflect: !1, useDefault: !1, hasChanged: De };
 Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), _.litPropertyMetadata ?? (_.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
 let P = class extends HTMLElement {
   static addInitializer(e) {
@@ -115,7 +115,7 @@ let P = class extends HTMLElement {
   static finalize() {
     if (this.hasOwnProperty(W("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(W("properties"))) {
-      const i = this.properties, r = [...Dt(i), ...zt(i)];
+      const i = this.properties, r = [...zt(i), ...Dt(i)];
       for (const s of r) this.createProperty(s, i[s]);
     }
     const e = this[Symbol.metadata];
@@ -207,7 +207,7 @@ let P = class extends HTMLElement {
     var o;
     if (e !== void 0) {
       const l = this.constructor;
-      if (s === !1 && (n = this[e]), r ?? (r = l.getPropertyOptions(e)), !((r.hasChanged ?? ze)(n, i) || r.useDefault && r.reflect && n === ((o = this._$Ej) == null ? void 0 : o.get(e)) && !this.hasAttribute(l._$Eu(e, r)))) return;
+      if (s === !1 && (n = this[e]), r ?? (r = l.getPropertyOptions(e)), !((r.hasChanged ?? De)(n, i) || r.useDefault && r.reflect && n === ((o = this._$Ej) == null ? void 0 : o.get(e)) && !this.hasAttribute(l._$Eu(e, r)))) return;
       this.C(e, i, r);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
@@ -289,9 +289,9 @@ P.elementStyles = [], P.shadowRootOptions = { mode: "open" }, P[W("elementProper
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const V = globalThis, Le = (t) => t, ce = V.trustedTypes, We = ce ? ce.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, it = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, rt = "?" + y, Tt = `<${rt}>`, D = document, q = () => D.createComment(""), Q = (t) => t === null || typeof t != "object" && typeof t != "function", He = Array.isArray, kt = (t) => He(t) || typeof (t == null ? void 0 : t[Symbol.iterator]) == "function", we = `[ 	
+const V = globalThis, Le = (t) => t, ce = V.trustedTypes, We = ce ? ce.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, it = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, rt = "?" + y, Tt = `<${rt}>`, z = document, q = () => z.createComment(""), Q = (t) => t === null || typeof t != "object" && typeof t != "function", He = Array.isArray, kt = (t) => He(t) || typeof (t == null ? void 0 : t[Symbol.iterator]) == "function", we = `[ 	
 \f\r]`, G = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ve = /-->/g, Ye = />/g, M = RegExp(`>|${we}(?:([^\\s"'>=/]+)(${we}*=${we}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Fe = /'/g, Ze = /"/g, st = /^(?:script|style|textarea|title)$/i, Bt = (t) => (e, ...i) => ({ _$litType$: t, strings: e, values: i }), E = Bt(1), R = Symbol.for("lit-noChange"), h = Symbol.for("lit-nothing"), qe = /* @__PURE__ */ new WeakMap(), $ = D.createTreeWalker(D, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Fe = /'/g, Ze = /"/g, st = /^(?:script|style|textarea|title)$/i, Bt = (t) => (e, ...i) => ({ _$litType$: t, strings: e, values: i }), E = Bt(1), R = Symbol.for("lit-noChange"), h = Symbol.for("lit-nothing"), qe = /* @__PURE__ */ new WeakMap(), $ = z.createTreeWalker(z, 129);
 function nt(t, e) {
   if (!He(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return We !== void 0 ? We.createHTML(e) : e;
@@ -341,7 +341,7 @@ class K {
     }
   }
   static createElement(e, i) {
-    const r = D.createElement("template");
+    const r = z.createElement("template");
     return r.innerHTML = e, r;
   }
 }
@@ -363,7 +363,7 @@ class Ot {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: i }, parts: r } = this._$AD, s = ((e == null ? void 0 : e.creationScope) ?? D).importNode(i, !0);
+    const { el: { content: i }, parts: r } = this._$AD, s = ((e == null ? void 0 : e.creationScope) ?? z).importNode(i, !0);
     $.currentNode = s;
     let n = $.nextNode(), o = 0, l = 0, a = r[0];
     for (; a !== void 0; ) {
@@ -373,7 +373,7 @@ class Ot {
       }
       o !== (a == null ? void 0 : a.index) && (n = $.nextNode(), o++);
     }
-    return $.currentNode = D, s;
+    return $.currentNode = z, s;
   }
   p(e) {
     let i = 0;
@@ -409,7 +409,7 @@ class J {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== h && Q(this._$AH) ? this._$AA.nextSibling.data = e : this.T(D.createTextNode(e)), this._$AH = e;
+    this._$AH !== h && Q(this._$AH) ? this._$AA.nextSibling.data = e : this.T(z.createTextNode(e)), this._$AH = e;
   }
   $(e) {
     var n;
@@ -571,7 +571,7 @@ const ot = (t) => (e, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Lt = { attribute: !0, type: String, converter: le, reflect: !1, hasChanged: ze }, Wt = (t = Lt, e, i) => {
+const Lt = { attribute: !0, type: String, converter: le, reflect: !1, hasChanged: De }, Wt = (t = Lt, e, i) => {
   const { kind: r, metadata: s } = i;
   let n = globalThis.litPropertyMetadata.get(s);
   if (n === void 0 && globalThis.litPropertyMetadata.set(s, n = /* @__PURE__ */ new Map()), r === "setter" && ((t = Object.create(t)).wrapped = !0), n.set(i.name, t), r === "accessor") {
@@ -875,6 +875,8 @@ function F(t) {
 const ct = tt`
   :host {
     display: block;
+    width: 100%;
+    box-sizing: border-box;
     --ea-chassis: var(--card-background-color, #1a1c1e);
     --ea-chassis-raised: #24272b;
     --ea-chassis-inset: #121416;
@@ -898,9 +900,11 @@ const ct = tt`
   }
 
   ha-card {
-    width: max-content;
+    /* Fill the sections grid cell; mixer stays content-sized and centered. */
+    width: 100%;
     max-width: 100%;
-    margin-inline: auto;
+    box-sizing: border-box;
+    overflow: hidden;
     background:
       linear-gradient(
         180deg,
@@ -1350,7 +1354,7 @@ var ai = Object.defineProperty, li = Object.getOwnPropertyDescriptor, dt = (t) =
   return r && s && ai(e, i, s), s;
 }, ke = (t, e, i) => e.has(t) || dt("Cannot " + i), f = (t, e, i) => (ke(t, e, "read from private field"), e.get(t)), j = (t, e, i) => e.has(t) ? dt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), ht = (t, e, i, r) => (ke(t, e, "write to private field"), e.set(t, i), i), m = (t, e, i) => (ke(t, e, "access private method"), i), v, p, Me, ut, pt, ft, ae, pe, Be, mt, fe, U, Ce, gt, At;
 const Xe = 32;
-let z = class extends k {
+let D = class extends k {
   constructor() {
     super(...arguments), j(this, p), this.index = 0, this.groups = Te(4), this._openMenu = null, j(this, v, null), j(this, ae, (t) => {
       if (!this._openMenu)
@@ -1609,7 +1613,7 @@ At = function(t) {
     })
   );
 };
-z.styles = [
+D.styles = [
   ct,
   tt`
       :host {
@@ -1622,19 +1626,19 @@ z.styles = [
 ];
 te([
   ee({ attribute: !1 })
-], z.prototype, "zone", 2);
+], D.prototype, "zone", 2);
 te([
   ee({ type: Number })
-], z.prototype, "index", 2);
+], D.prototype, "index", 2);
 te([
   ee({ attribute: !1 })
-], z.prototype, "groups", 2);
+], D.prototype, "groups", 2);
 te([
   Pe()
-], z.prototype, "_openMenu", 2);
-z = te([
+], D.prototype, "_openMenu", 2);
+D = te([
   ot("episode-zone-strip")
-], z);
+], D);
 var ci = Object.defineProperty, di = Object.getOwnPropertyDescriptor, vt = (t) => {
   throw TypeError(t);
 }, me = (t, e, i, r) => {

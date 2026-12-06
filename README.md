@@ -52,7 +52,13 @@ entities:
 
 ## Sections layout
 
-Natural size is about **521×547** for four zones. The card requests full section width (`columns: full`, `min_columns: 12`). If strips look clipped, set the card width to **full**, give the section the full view width, and keep rows on **auto**.
+A full-width section still uses many card tracks (12 per view-column). This card requests `columns: full`. If it stays half-width, set card Layout → **full** or:
+
+```yaml
+grid_options:
+  columns: full
+  rows: auto
+```
 
 ## Issues
 
