@@ -290,21 +290,21 @@ O.elementStyles = [], O.shadowRootOptions = { mode: "open" }, O[Z("elementProper
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const q = globalThis, Xe = (t) => t, ge = q.trustedTypes, Je = ge ? ge.createPolicy("lit-html", { createHTML: (t) => t }) : void 0, dt = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, ht = "?" + E, Nt = `<${ht}>`, H = document, X = () => H.createComment(""), J = (t) => t === null || typeof t != "object" && typeof t != "function", Ne = Array.isArray, Gt = (t) => Ne(t) || typeof (t == null ? void 0 : t[Symbol.iterator]) == "function", $e = `[ 	
-\f\r]`, F = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, et = /-->/g, tt = />/g, $ = RegExp(`>|${$e}(?:([^\\s"'>=/]+)(${$e}*=${$e}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), it = /'/g, rt = /"/g, ut = /^(?:script|style|textarea|title)$/i, Lt = (t) => (e, ...i) => ({ _$litType$: t, strings: e, values: i }), C = Lt(1), L = Symbol.for("lit-noChange"), u = Symbol.for("lit-nothing"), st = /* @__PURE__ */ new WeakMap(), D = H.createTreeWalker(H, 129);
+\f\r]`, Y = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, et = /-->/g, tt = />/g, $ = RegExp(`>|${$e}(?:([^\\s"'>=/]+)(${$e}*=${$e}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), it = /'/g, rt = /"/g, ut = /^(?:script|style|textarea|title)$/i, Lt = (t) => (e, ...i) => ({ _$litType$: t, strings: e, values: i }), C = Lt(1), G = Symbol.for("lit-noChange"), u = Symbol.for("lit-nothing"), st = /* @__PURE__ */ new WeakMap(), D = H.createTreeWalker(H, 129);
 function pt(t, e) {
   if (!Ne(t) || !t.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return Je !== void 0 ? Je.createHTML(e) : e;
 }
 const Wt = (t, e) => {
   const i = t.length - 1, r = [];
-  let s, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = F;
+  let s, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", n = Y;
   for (let l = 0; l < i; l++) {
     const a = t[l];
     let d, h, c = -1, w = 0;
-    for (; w < a.length && (n.lastIndex = w, h = n.exec(a), h !== null); ) w = n.lastIndex, n === F ? h[1] === "!--" ? n = et : h[1] !== void 0 ? n = tt : h[2] !== void 0 ? (ut.test(h[2]) && (s = RegExp("</" + h[2], "g")), n = $) : h[3] !== void 0 && (n = $) : n === $ ? h[0] === ">" ? (n = s ?? F, c = -1) : h[1] === void 0 ? c = -2 : (c = n.lastIndex - h[2].length, d = h[1], n = h[3] === void 0 ? $ : h[3] === '"' ? rt : it) : n === rt || n === it ? n = $ : n === et || n === tt ? n = F : (n = $, s = void 0);
+    for (; w < a.length && (n.lastIndex = w, h = n.exec(a), h !== null); ) w = n.lastIndex, n === Y ? h[1] === "!--" ? n = et : h[1] !== void 0 ? n = tt : h[2] !== void 0 ? (ut.test(h[2]) && (s = RegExp("</" + h[2], "g")), n = $) : h[3] !== void 0 && (n = $) : n === $ ? h[0] === ">" ? (n = s ?? Y, c = -1) : h[1] === void 0 ? c = -2 : (c = n.lastIndex - h[2].length, d = h[1], n = h[3] === void 0 ? $ : h[3] === '"' ? rt : it) : n === rt || n === it ? n = $ : n === et || n === tt ? n = Y : (n = $, s = void 0);
     const _ = n === $ && t[l + 1].startsWith("/>") ? " " : "";
-    o += n === F ? a + Nt : c >= 0 ? (r.push(d), a.slice(0, c) + dt + a.slice(c) + E + _) : a + E + (c === -2 ? l : _);
+    o += n === Y ? a + Nt : c >= 0 ? (r.push(d), a.slice(0, c) + dt + a.slice(c) + E + _) : a + E + (c === -2 ? l : _);
   }
   return [pt(t, o + (t[i] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), r];
 };
@@ -345,12 +345,12 @@ class ee {
     return r.innerHTML = e, r;
   }
 }
-function W(t, e, i = t, r) {
+function L(t, e, i = t, r) {
   var n, l;
-  if (e === L) return e;
+  if (e === G) return e;
   let s = r !== void 0 ? (n = i._$Co) == null ? void 0 : n[r] : i._$Cl;
   const o = J(e) ? void 0 : e._$litDirective$;
-  return (s == null ? void 0 : s.constructor) !== o && ((l = s == null ? void 0 : s._$AO) == null || l.call(s, !1), o === void 0 ? s = void 0 : (s = new o(t), s._$AT(t, i, r)), r !== void 0 ? (i._$Co ?? (i._$Co = []))[r] = s : i._$Cl = s), s !== void 0 && (e = W(t, s._$AS(t, e.values), s, r)), e;
+  return (s == null ? void 0 : s.constructor) !== o && ((l = s == null ? void 0 : s._$AO) == null || l.call(s, !1), o === void 0 ? s = void 0 : (s = new o(t), s._$AT(t, i, r)), r !== void 0 ? (i._$Co ?? (i._$Co = []))[r] = s : i._$Cl = s), s !== void 0 && (e = L(t, s._$AS(t, e.values), s, r)), e;
 }
 class jt {
   constructor(e, i) {
@@ -400,7 +400,7 @@ class re {
     return this._$AB;
   }
   _$AI(e, i = this) {
-    e = W(this, e, i), J(e) ? e === u || e == null || e === "" ? (this._$AH !== u && this._$AR(), this._$AH = u) : e !== this._$AH && e !== L && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Gt(e) ? this.k(e) : this._(e);
+    e = L(this, e, i), J(e) ? e === u || e == null || e === "" ? (this._$AH !== u && this._$AR(), this._$AH = u) : e !== this._$AH && e !== G && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Gt(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -456,11 +456,11 @@ class ve {
   _$AI(e, i = this, r, s) {
     const o = this.strings;
     let n = !1;
-    if (o === void 0) e = W(this, e, i, 0), n = !J(e) || e !== this._$AH && e !== L, n && (this._$AH = e);
+    if (o === void 0) e = L(this, e, i, 0), n = !J(e) || e !== this._$AH && e !== G, n && (this._$AH = e);
     else {
       const l = e;
       let a, d;
-      for (e = o[0], a = 0; a < o.length - 1; a++) d = W(this, l[r + a], i, a), d === L && (d = this._$AH[a]), n || (n = !J(d) || d !== this._$AH[a]), d === u ? e = u : e !== u && (e += (d ?? "") + o[a + 1]), this._$AH[a] = d;
+      for (e = o[0], a = 0; a < o.length - 1; a++) d = L(this, l[r + a], i, a), d === G && (d = this._$AH[a]), n || (n = !J(d) || d !== this._$AH[a]), d === u ? e = u : e !== u && (e += (d ?? "") + o[a + 1]), this._$AH[a] = d;
     }
     n && !s && this.j(e);
   }
@@ -489,7 +489,7 @@ class Ft extends ve {
     super(e, i, r, s, o), this.type = 5;
   }
   _$AI(e, i = this) {
-    if ((e = W(this, e, i, 0) ?? u) === L) return;
+    if ((e = L(this, e, i, 0) ?? u) === G) return;
     const r = this._$AH, s = e === u && r !== u || e.capture !== r.capture || e.once !== r.once || e.passive !== r.passive, o = e !== u && (r === u || s);
     s && this.element.removeEventListener(this.name, this, r), o && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
@@ -506,7 +506,7 @@ class Zt {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    W(this, e);
+    L(this, e);
   }
 }
 const Se = q.litHtmlPolyfillSupport;
@@ -526,7 +526,7 @@ const qt = (t, e, i) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const P = globalThis;
-class N extends O {
+class U extends O {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -548,13 +548,13 @@ class N extends O {
     super.disconnectedCallback(), (e = this._$Do) == null || e.setConnected(!1);
   }
   render() {
-    return L;
+    return G;
   }
 }
 var lt;
-N._$litElement$ = !0, N.finalized = !0, (lt = P.litElementHydrateSupport) == null || lt.call(P, { LitElement: N });
+U._$litElement$ = !0, U.finalized = !0, (lt = P.litElementHydrateSupport) == null || lt.call(P, { LitElement: U });
 const De = P.litElementPolyfillSupport;
-De == null || De({ LitElement: N });
+De == null || De({ LitElement: U });
 (P.litElementVersions ?? (P.litElementVersions = [])).push("4.2.2");
 /**
  * @license
@@ -1401,7 +1401,7 @@ const Ai = Ie`
     }
   }
 `, vi = 135;
-function I(t) {
+function F(t) {
   const e = Math.max(1, Math.floor(t) || 1);
   let i;
   e <= 4 ? i = e : e === 6 ? i = 3 : i = 4;
@@ -1413,7 +1413,7 @@ function I(t) {
   };
 }
 function bi(t, e) {
-  const { preferredCols: i, compactCols: r, wrapAtPx: s } = I(t);
+  const { preferredCols: i, compactCols: r, wrapAtPx: s } = F(t);
   return e <= 0 ? i : e < s ? r : i;
 }
 function Le(t, e) {
@@ -1430,11 +1430,11 @@ var wi = Object.defineProperty, xi = Object.getOwnPropertyDescriptor, vt = (t) =
   for (var s = r > 1 ? void 0 : r ? xi(e, i) : e, o = t.length - 1, n; o >= 0; o--)
     (n = t[o]) && (s = (r ? n(e, i, s) : n(s)) || s);
   return r && s && wi(e, i, s), s;
-}, We = (t, e, i) => e.has(t) || vt("Cannot " + i), m = (t, e, i) => (We(t, e, "read from private field"), e.get(t)), B = (t, e, i) => e.has(t) ? vt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), te = (t, e, i, r) => (We(t, e, "write to private field"), e.set(t, i), i), g = (t, e, i) => (We(t, e, "access private method"), i), b, j, p, ze, bt, wt, xt, pe, xe, je, yt, ye, V, ke, _t, Et;
+}, We = (t, e, i) => e.has(t) || vt("Cannot " + i), m = (t, e, i) => (We(t, e, "read from private field"), e.get(t)), B = (t, e, i) => e.has(t) ? vt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), te = (t, e, i, r) => (We(t, e, "write to private field"), e.set(t, i), i), g = (t, e, i) => (We(t, e, "access private method"), i), b, W, p, ze, bt, wt, xt, pe, xe, je, yt, ye, j, ke, _t, Et;
 const at = 32;
-let z = class extends N {
+let z = class extends U {
   constructor() {
-    super(...arguments), B(this, p), this.index = 0, this.groups = Ge(4), this._openMenu = null, B(this, b, null), B(this, j, null), B(this, pe, (t) => {
+    super(...arguments), B(this, p), this.index = 0, this.groups = Ge(4), this._openMenu = null, B(this, b, null), B(this, W, null), B(this, pe, (t) => {
       if (!this._openMenu)
         return;
       const e = t.composedPath();
@@ -1443,7 +1443,7 @@ let z = class extends N {
       ) || (this._openMenu = null);
     }), B(this, ye, (t) => {
       m(this, b) && g(this, p, xe).call(this, g(this, p, je).call(this, m(this, b), t.clientY), !0);
-    }), B(this, V, (t) => {
+    }), B(this, j, (t) => {
       if (m(this, b))
         try {
           m(this, b).releasePointerCapture(t.pointerId);
@@ -1560,7 +1560,7 @@ let z = class extends N {
   }
 };
 b = /* @__PURE__ */ new WeakMap();
-j = /* @__PURE__ */ new WeakMap();
+W = /* @__PURE__ */ new WeakMap();
 p = /* @__PURE__ */ new WeakSet();
 ze = function(t) {
   const e = this._openMenu === t.kind;
@@ -1632,7 +1632,7 @@ xt = function(t, e, i) {
 };
 pe = /* @__PURE__ */ new WeakMap();
 xe = function(t, e) {
-  e && t !== m(this, j) && (te(this, j, t), Le(this, "selection")), this.dispatchEvent(
+  e && t !== m(this, W) && (te(this, W, t), Le(this, "selection")), this.dispatchEvent(
     new CustomEvent("zone-volume", {
       detail: { index: this.index, volume: t },
       bubbles: !0,
@@ -1647,12 +1647,12 @@ je = function(t, e) {
 yt = function(t) {
   t.preventDefault(), t.stopPropagation(), this._openMenu = null;
   const e = t.currentTarget;
-  te(this, b, e), te(this, j, null), e.setPointerCapture(t.pointerId), Le(this, "light"), g(this, p, xe).call(this, g(this, p, je).call(this, e, t.clientY), !0), e.addEventListener("pointermove", m(this, ye)), e.addEventListener("pointerup", m(this, V)), e.addEventListener("pointercancel", m(this, V));
+  te(this, b, e), te(this, W, null), e.setPointerCapture(t.pointerId), Le(this, "light"), g(this, p, xe).call(this, g(this, p, je).call(this, e, t.clientY), !0), e.addEventListener("pointermove", m(this, ye)), e.addEventListener("pointerup", m(this, j)), e.addEventListener("pointercancel", m(this, j));
 };
 ye = /* @__PURE__ */ new WeakMap();
-V = /* @__PURE__ */ new WeakMap();
+j = /* @__PURE__ */ new WeakMap();
 ke = function() {
-  m(this, b) && (m(this, b).removeEventListener("pointermove", m(this, ye)), m(this, b).removeEventListener("pointerup", m(this, V)), m(this, b).removeEventListener("pointercancel", m(this, V)), te(this, b, null), te(this, j, null));
+  m(this, b) && (m(this, b).removeEventListener("pointermove", m(this, ye)), m(this, b).removeEventListener("pointerup", m(this, j)), m(this, b).removeEventListener("pointercancel", m(this, j)), te(this, b, null), te(this, W, null));
 };
 _t = function(t) {
   const e = t.shiftKey ? 10 : 1;
@@ -1742,11 +1742,11 @@ var yi = Object.defineProperty, _i = Object.getOwnPropertyDescriptor, Mt = (t) =
   for (var s = r > 1 ? void 0 : r ? _i(e, i) : e, o = t.length - 1, n; o >= 0; o--)
     (n = t[o]) && (s = (r ? n(e, i, s) : n(s)) || s);
   return r && s && yi(e, i, s), s;
-}, Ve = (t, e, i) => e.has(t) || Mt("Cannot " + i), v = (t, e, i) => (Ve(t, e, "read from private field"), i ? i.call(t) : e.get(t)), S = (t, e, i) => e.has(t) ? Mt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), x = (t, e, i, r) => (Ve(t, e, "write to private field"), e.set(t, i), i), A = (t, e, i) => (Ve(t, e, "access private method"), i), G, K, Ae, Y, T, U, f, fe, Te, ae, Ct, $t, Re, St, Dt;
+}, Ve = (t, e, i) => e.has(t) || Mt("Cannot " + i), v = (t, e, i) => (Ve(t, e, "read from private field"), i ? i.call(t) : e.get(t)), S = (t, e, i) => e.has(t) ? Mt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), x = (t, e, i, r) => (Ve(t, e, "write to private field"), e.set(t, i), i), A = (t, e, i) => (Ve(t, e, "access private method"), i), N, K, Ae, V, T, I, f, fe, Te, ae, Ct, $t, Re, St, Dt;
 const Pt = "episode-amp-card", Ei = "Episode Amplifier", Mi = "Multi-zone volume, power, source, and group controls for Episode EA-RSP amplifiers.";
-let k = class extends N {
+let k = class extends U {
   constructor() {
-    super(...arguments), S(this, f), this._zones = he(), this._cols = I(4).preferredCols, S(this, G, !1), S(this, K, 0), S(this, Ae, 0), S(this, Y, null), S(this, T, /* @__PURE__ */ new Map()), S(this, U, null);
+    super(...arguments), S(this, f), this._zones = he(), this._cols = F(4).preferredCols, S(this, N, !1), S(this, K, 0), S(this, Ae, 0), S(this, V, null), S(this, T, /* @__PURE__ */ new Map()), S(this, I, null);
   }
   static getStubConfig() {
     return {
@@ -1766,37 +1766,36 @@ let k = class extends N {
     );
   }
   getCardSize() {
-    const t = this._cols || I(this._zones.length).preferredCols, e = Math.max(1, Math.ceil(this._zones.length / t));
+    const t = this._cols || F(this._zones.length).preferredCols, e = Math.max(1, Math.ceil(this._zones.length / t));
     return Math.max(3, 2 + e * 2);
   }
   getGridOptions() {
-    const { preferredCols: t } = I(this._zones.length);
     return {
-      columns: t <= 2 ? 6 : 12,
+      columns: "full",
       rows: "auto",
       min_columns: 6,
       min_rows: 6
     };
   }
   connectedCallback() {
-    super.connectedCallback(), x(this, U, new ResizeObserver((t) => {
+    super.connectedCallback(), x(this, I, new ResizeObserver((t) => {
       var i;
       const e = ((i = t[0]) == null ? void 0 : i.contentRect.width) ?? this.clientWidth;
       A(this, f, fe).call(this, e);
-    })), v(this, U).observe(this);
+    })), v(this, I).observe(this);
   }
   disconnectedCallback() {
     var t;
-    (t = v(this, U)) == null || t.disconnect(), x(this, U, null), super.disconnectedCallback();
+    (t = v(this, I)) == null || t.disconnect(), x(this, I, null), super.disconnectedCallback();
   }
   willUpdate(t) {
-    t.has("hass") && ue(this._config) && A(this, f, Te).call(this), t.has("_zones") && A(this, f, fe).call(this, this.clientWidth || I(this._zones.length).wrapAtPx);
+    t.has("hass") && ue(this._config) && A(this, f, Te).call(this), t.has("_zones") && A(this, f, fe).call(this, this.clientWidth || F(this._zones.length).wrapAtPx);
   }
   firstUpdated() {
     si(), this._config || this.setConfig({ zones: he() }), A(this, f, fe).call(this, this.clientWidth);
   }
   render() {
-    const e = ue(this._config) && this.hass && this._zones.every((s) => !s.entityId), i = I(this._zones.length), r = this._cols;
+    const e = ue(this._config) && this.hass && this._zones.every((s) => !s.entityId), i = F(this._zones.length), r = this._cols;
     return C`
       <ha-card>
         <div class="brand-header">
@@ -1836,12 +1835,12 @@ let k = class extends N {
     `;
   }
 };
-G = /* @__PURE__ */ new WeakMap();
+N = /* @__PURE__ */ new WeakMap();
 K = /* @__PURE__ */ new WeakMap();
 Ae = /* @__PURE__ */ new WeakMap();
-Y = /* @__PURE__ */ new WeakMap();
+V = /* @__PURE__ */ new WeakMap();
 T = /* @__PURE__ */ new WeakMap();
-U = /* @__PURE__ */ new WeakMap();
+I = /* @__PURE__ */ new WeakMap();
 f = /* @__PURE__ */ new WeakSet();
 fe = function(t) {
   const e = bi(this._zones.length, t || 0);
@@ -1849,7 +1848,7 @@ fe = function(t) {
 };
 Te = function() {
   var e, i;
-  if (v(this, G))
+  if (v(this, N))
     return;
   const t = fi(this.hass, this._config ?? {});
   if (t != null && t.length) {
@@ -1881,17 +1880,17 @@ $t = function(t) {
   ), r.entityId && we(v(this, T), r.entityId, { source: i }), A(this, f, ae).call(this, "media_player", "select_source", { source: i }, r.entityId));
 };
 Re = function() {
-  const t = v(this, Y);
+  const t = v(this, V);
   this._zones.forEach((e, i) => {
     e.entityId && (t && e.volume === t[i] || (we(v(this, T), e.entityId, { volume: e.volume }), A(this, f, ae).call(this, "media_player", "volume_set", { volume_level: e.volume / 100 }, e.entityId)));
-  }), x(this, Y, this._zones.map((e) => e.volume));
+  }), x(this, V, this._zones.map((e) => e.volume));
 };
 St = function(t) {
   const { index: e, volume: i } = t.detail;
-  v(this, G) || x(this, Y, this._zones.map((r) => r.volume)), x(this, G, !0), this._zones = ti(this._zones, e, i), window.clearTimeout(v(this, K)), x(this, K, window.setTimeout(() => {
+  v(this, N) || x(this, V, this._zones.map((r) => r.volume)), x(this, N, !0), this._zones = ti(this._zones, e, i), window.clearTimeout(v(this, K)), x(this, K, window.setTimeout(() => {
     A(this, f, Re).call(this);
   }, 120)), window.clearTimeout(v(this, Ae)), x(this, Ae, window.setTimeout(() => {
-    window.clearTimeout(v(this, K)), A(this, f, Re).call(this), x(this, G, !1), x(this, Y, null);
+    window.clearTimeout(v(this, K)), A(this, f, Re).call(this), x(this, N, !1), x(this, V, null);
   }, 400));
 };
 Dt = function(t) {

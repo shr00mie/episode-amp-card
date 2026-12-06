@@ -57,7 +57,7 @@ entities:
 
 ## Sections layout
 
-The card requests about **12** section tracks by default and sizes the chassis to the mixer. Wrap follows the **section cell** width, not the viewport.
+The card requests `columns: full` so wrap tracks the **section** width; the chassis still hugs the mixer. A narrow section stays multi-row — widen the section (column span) for a single 4-zone row.
 
 ## Issues
 
